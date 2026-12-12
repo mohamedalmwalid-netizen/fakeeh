@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-pal="lav">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Psychiatric nurse assistant</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f5fb,#121118);--card:light-dark(#fff,#1c1b24);--ink:light-dark(#1b1a22,#f1eff8);--mute:light-dark(#646172,#a9a5b8);--line:light-dark(#e6e3ee,#2d2b38);--ac:#5b43d6;--hi:#ff7a59;--soft:color-mix(in srgb,var(--ac) 13%,var(--card));--ok:#16a06b;--bad:#e0435a;--warn:#e89a12}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[data-pal=mint]{--ac:#0b8a7a;--hi:#ff6b6b}[data-pal=coral]{--ac:#d9465f;--hi:#2f5fd0}[data-pal=ocean]{--ac:#1c5bd0;--hi:#ffae1a}[data-pal=night]{--ac:#2b2a55;--hi:#7ce0c3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;background:var(--soft);color:var(--ink);font-weight:600}
+button.pri{background:var(--ac);color:#fff}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#gate{position:fixed;inset:0;z-index:50;background:var(--ac);color:#fff;display:grid;place-items:center;padding:24px;overflow:auto}
+#gate[hidden]{display:none}
+#gate .in{width:min(420px,100%);text-align:center}
+#gate .logo{font:600 15px "Readex Pro";opacity:.85;margin-top:2px}
+.hospline{display:inline-block;font:700 clamp(20px,4.5vw,26px) "Readex Pro";padding:8px 18px;border:2px solid rgba(255,255,255,.7);border-radius:14px}
+#gate h1{font-size:clamp(32px,7vw,44px);margin-top:24px}
+#gate p{opacity:.88;margin:8px 0 22px}
+.acct{width:100%;display:flex;align-items:center;gap:16px;padding:14px 16px;min-height:96px;background:#fff;color:#1b1a22;border-radius:22px;text-align:start;box-shadow:0 18px 40px rgba(0,0,0,.25);transition:transform .15s}
+.acct:hover{transform:translateY(-2px)}
+.acct img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--ac)}
+.acct b{display:block;font:700 19px "Readex Pro"}
+.acct span{font-size:14px;color:#646172;font-weight:500}
+.acct i{margin-inline-start:auto;font-style:normal;font-size:24px;color:var(--ac)}
+.hero{width:190px;height:190px;border-radius:50%;object-fit:cover;border:6px solid rgba(255,255,255,.9);margin:26px auto 0;display:block;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.lang{background:rgba(255,255,255,.18);color:#fff;margin-top:18px}
+</style>
+<div id="gate">
+  <div class="in">
+    <div class="hospline hosp">Fakeeh Hospital</div>
+    <img class="hero pic" src="photo.jpg" alt="">
+    <h1 data-i="gate_hi">Welcome back</h1>
+    <p data-i="gate_tap">Tap your account to sign in</p>
+    <button class="acct" id="enter"><img class="pic" src="photo.jpg" alt=""><div><b class="who">RN. Jouri Abdullatif</b><span><span class="hosp">Fakeeh Hospital</span> · <span class="unit">Psychiatric Department</span></span></div><i aria-hidden="true">›</i></button>
+    <button class="lang" data-act="lang" data-i="lang_btn">العربية</button>
+  </div>
+</div>
+
+<style>
+.top{background:var(--ac);color:#fff;position:relative;overflow:hidden}
+.top .wrap{position:relative;padding-top:18px;padding-bottom:26px}
+.top svg.bg{position:absolute;inset-inline-end:-80px;top:-60px;width:420px;height:420px;opacity:.2;pointer-events:none}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:"Readex Pro";font-weight:700;font-size:20px}
+.top button{background:rgba(255,255,255,.16);color:#fff}
+.hello{margin-top:20px;display:flex;align-items:center;gap:18px}
+.hello img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,.9);flex:none}
+.hello h1{font-size:clamp(28px,5.5vw,46px)}
+.hello p{margin:6px 0 0;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.stat{background:rgba(255,255,255,.14);border-radius:16px;padding:12px 14px}
+.stat b{display:block;font:700 clamp(24px,4vw,34px)/1.1 "Readex Pro"}
+.stat span{font-size:13px;opacity:.9}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hello img{width:70px;height:70px}}
+</style>
+<header class="top">
+  <svg class="bg" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.5"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="50"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="90"/></g></svg>
+  <div class="wrap">
+    <div class="bar">
+      <div class="brand hosp">Fakeeh Hospital</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span id="sync" style="font-size:13px;opacity:.85"></span><button data-act="lang" data-i="lang_btn">العربية</button><button id="setBtn" data-i="themes">Themes</button></div>
+    </div>
+    <div class="hello">
+      <img class="pic" src="photo.jpg" alt="">
+      <div><h1 id="greet">Good evening</h1><p id="sub"></p></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="stP">0</b><span data-i="st_p"></span></div>
+      <div class="stat"><b id="stD">0</b><span data-i="st_d"></span></div>
+      <div class="stat"><b id="stT">0</b><span data-i="st_t"></span></div>
+      <div class="stat"><b id="stO">0</b><span data-i="st_o"></span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.demo{background:color-mix(in srgb,var(--hi) 18%,var(--card));border-bottom:1px solid var(--line)}
+.demo .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-block:10px;font-size:14px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+nav.tabs button{flex:none;background:none;color:var(--mute)}
+nav.tabs button[aria-selected=true]{background:var(--soft);color:var(--ink)}
+</style>
+<div class="demo" id="demo" hidden><div class="wrap"><span data-i="demo_msg"></span><button class="pri" id="fresh" data-i="demo_btn"></button></div></div>
+<nav class="tabs"><div class="wrap" role="tablist">
+  <button role="tab" data-tab="today" data-i="tab_today">Today</button>
+  <button role="tab" data-tab="patients" data-i="tab_patients">Patients</button>
+  <button role="tab" data-tab="tasks" data-i="tab_tasks">Tasks</button>
+  <button role="tab" data-tab="guide" data-i="tab_guide">Medications</button>
+  <button role="tab" data-tab="handover" data-i="tab_handover">Handover</button>
+  <button role="tab" data-tab="archive" data-i="tab_archive">Archive</button>
+</div></nav>
+
+<style>
+main{padding:22px 0 60px}
+.head{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.head h2{font-size:clamp(24px,4vw,32px)}
+.head p{margin:4px 0 0;color:var(--mute);font-size:14px;max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--soft);font-weight:500}
+.chip.r{background:color-mix(in srgb,var(--bad) 16%,var(--card));color:light-dark(#a11f35,#ff9aa9)}
+.chip.y{background:color-mix(in srgb,var(--warn) 20%,var(--card));color:light-dark(#7a4f00,#ffd27a)}
+.chip.g{background:color-mix(in srgb,var(--ok) 16%,var(--card));color:light-dark(#0b6b46,#7fe0b4)}
+.mute{color:var(--mute);font-size:14px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+.empty{text-align:center;padding:40px 16px;color:var(--mute)}
+.dose{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.dose:last-child{border:0}
+.dose .t{font:600 15px "Readex Pro";text-align:center;border-radius:12px;padding:8px 4px;background:var(--soft)}
+.dose.due .t{background:var(--hi);color:#fff}.dose.late .t{background:var(--bad);color:#fff}.dose.given .t{background:var(--ok);color:#fff}
+.dose.refused .t,.dose.held .t{background:var(--warn);color:#fff}
+.dose b{display:block}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:end}
+.acts button{min-height:40px;padding:0 12px;font-size:14px}
+.acts .on{background:var(--ac);color:#fff}
+@media(max-width:600px){.dose{grid-template-columns:72px minmax(0,1fr)}.acts{grid-column:1/-1;justify-content:start}}
+.pc{cursor:pointer;text-align:start;display:block;width:100%;min-height:0;padding:16px;font-weight:400;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.pc:hover{border-color:var(--ac)}
+.pc .row{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.av{width:46px;height:46px;flex:none;border-radius:14px;background:var(--ac);color:#fff;display:grid;place-items:center;font:700 17px "Readex Pro"}
+.moods{display:flex;gap:4px;margin-top:10px}
+.moods i{flex:1;height:8px;border-radius:9px;background:var(--line)}
+.task{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border:0}
+.task input[type=checkbox]{width:26px;height:26px;min-height:0;flex:none;accent-color:var(--ac)}
+.task.done .tt{text-decoration:line-through;color:var(--mute)}
+.task .tt{flex:1}
+.x{background:none;color:var(--mute);padding:0 10px}
+</style>
+<main><div class="wrap" id="view"></div></main>
+
+<style>
+dialog{border:0;padding:0;border-radius:22px;background:var(--card);color:var(--ink);width:min(680px,94vw);max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(15,12,30,.5)}
+.dh{position:sticky;top:0;background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line);z-index:2}
+.dh h3{font-size:22px}
+.db{padding:6px 18px 20px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+@media(max-width:520px){.f2{grid-template-columns:minmax(0,1fr)}}
+.foot{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
+.sec{margin-top:18px}
+.sec h4{font:600 17px "Readex Pro";margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.med{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.med .side{font-size:14px;color:var(--mute);margin-top:6px}
+.mp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.mp button{padding:0 4px;font-size:13px;min-height:52px;line-height:1.2}
+.mp button.on{outline:3px solid var(--ink)}
+.note{border-inline-start:3px solid var(--ac);padding:4px 12px;margin:10px 0}
+.note small{color:var(--mute)}
+.pals{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.pals button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;min-height:84px}
+.pals i{width:40px;height:40px;border-radius:50%}
+.pals button.on{outline:3px solid var(--ac)}
+.checks{display:flex;flex-wrap:wrap;gap:6px}
+.checks label{display:flex;align-items:center;gap:6px;margin:0;padding:6px 12px;border:1px solid var(--line);border-radius:99px;font-weight:500;cursor:pointer}
+.checks input{width:18px;height:18px;min-height:0}
+</style>
+<dialog id="dlg"></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nid=()=>Math.random().toString(36).slice(2,10);
+const pad=n=>String(n).padStart(2,'0');
+const dkey=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const toMin=t=>{const[h,m]=String(t).split(':').map(Number);return (h||0)*60+(m||0)};
+const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+
+/* ---------- language ---------- */
+const L={en:{
+lang_btn:'العربية',themes:'Themes',synced_local:'Saved on this device',synced_cloud:'Saved securely to your account',
+morning:'Good morning',evening:'Good evening',st_p:'Patients in your care',st_d:'Doses given today',st_t:'Tasks left',st_o:'On 1:1 observation',
+demo_msg:'You are viewing sample data to explore the app. It won’t be saved.',demo_btn:'Start your real file',
+tab_today:'Today',tab_patients:'Patients',tab_tasks:'Tasks',tab_guide:'Medications',tab_handover:'Handover',tab_archive:'Archive',
+gate_hi:'Welcome back',gate_tap:'Tap your account to sign in',signout:'Sign out',
+late_n:n=>`${n} late doses need your attention`,on_time:'Today’s schedule is on track',today_sub:'Record each dose the moment you give it. Late doses turn red.',
+new_task:'New task',doses_today:'Today’s doses',no_doses:'No scheduled doses. Add a patient and their medications from Patients.',my_tasks:'My tasks today',no_tasks:'No tasks for today.',
+room:'Room',s_given:'Given',s_refused:'Refused',s_held:'Held',s_late:'Late',s_due:'Due now',s_up:'Upcoming',b_given:'Given',b_refused:'Refused',b_held:'Hold',
+done:'Done',no_time:'No time',daily:'Daily',urgent:'Urgent',del:'Delete',
+patients_sub:n=>`${n} admitted · tap a card to open the file`,new_patient:'New patient',search_p:'Search by name, room or diagnosis',no_patients:'No admitted patients. Tap “New patient”.',
+allergy:'Allergy',meds_doses:(m,g,d)=>`${m} meds · ${g}/${d} doses today`,mood7:'Mood, last 7 days',
+tasks_left:n=>`${n} tasks left today`,tasks_sub:'Daily tasks repeat automatically.',all_done:'All of today’s tasks are done.',completed:'Completed',
+meds_title:'Medications',meds_sub:'Review medication types, side effects and doses, and which of your patients take them now. Final reference: the leaflet, hospital policy and the doctor’s orders.',
+add_drug:'Add to guide',search_d:'Search by drug name, English or Arabic',
+g_all:'All',g_mine:'My patients’ meds',g_ap:'Antipsychotics',g_ms:'Mood stabilisers',g_ad:'Antidepressants',g_sed:'Sedatives',g_other:'Other',
+edit:'Edit',used_by:n=>`${n} of your patients`,side:'Side effects',watch:'Monitor',appr_dose:'Approved doses',no_dose:'Not added yet. Tap Edit and copy them from the hospital formulary.',
+prn:'as needed',per_day:n=>`× ${n} daily`,no_match:'No matching medications.',
+hand_title:'Shift handover report',hand_sub:'Built from mood, doses, notes and tasks. Edit it, then copy.',copy:'Copy report',copied:'Copied',copy_fail:'Select the text and copy it',
+h_head:'Shift handover',h_nurse:'Nurse',h_risk:'Risks',h_mood:'Mood today',h_follow:'Doses to follow up',h_notgiven:'not given',h_open:'Open tasks:',
+arch_title:'Patient archive',arch_sub:n=>`${n} discharged · files, medications and notes kept for reference`,search_a:'Search by name or file number',disch_on:'Discharged',open_file:'Open file',arch_empty:'The archive is empty. Discharged patients move here.',
+close:'Close',edit_patient:'Edit patient',f_name:'Name or initials',f_room:'Room no.',f_mrn:'File no. (MRN)',f_dx:'Diagnosis',f_obs:'Observation level',f_allergy:'Allergies',none:'None',f_risks:'Risks and alerts',
+del_patient:'Delete patient',confirm_again:'Tap again to confirm',save:'Save',no_dx:'No diagnosis',file:'File',
+readmit:'Re-admit',discharge:'Discharge',disch_date:d=>`Discharged on ${d}`,mood_today:'Patient’s mood today',meds_h:'Medications and doses',add_med:'Add medication',
+times_day:(n,l)=>`${n}× daily: ${l}`,prn_full:'As needed (PRN)',possible:'Possible side effects',note:'Note',no_meds:'No medications recorded.',
+nursing_notes:'Nursing notes',note_type:'Note type',note_ph:'Write a side note…',add_note:'Add note',no_notes:'No notes yet.',
+edit_med:'Edit medication',new_med_for:n=>`New medication for ${n}`,m_name:'Drug name',m_dose:'Dose',m_unit:'Unit',m_route:'Route',m_prn:'As needed only (PRN)',m_times:'Dose times during the day',add_time:'Add dose time',dose_time:'Dose time',
+m_side_ph:'Fills in from the medication guide when you pick a drug',m_note:'Medication note',m_note_ph:'e.g. give after meals',back:'Back',save_med:'Save medication',
+t_task:'Task',t_ph:'e.g. check blood pressure',t_time:'Time',t_patient:'Patient (optional)',t_daily:'Repeats daily',add:'Add',
+settings:'Themes and settings',pick_theme:'Choose a colour theme',s_name:'Your name',s_title:'Title',s_unit:'Department',s_photo:'Profile photo',wipe:'Erase all data',wipe_c:'Tap again within 4 seconds',
+privacy:'Your data is private to you, even if you share the app link. Use initials and room numbers rather than full names, and follow hospital policy on patient privacy.',
+d_edit:n=>`Edit ${n}`,d_new:'New guide entry',d_n:'Generic name (English)',d_a:'Arabic name',d_c:'Type / class',d_g:'Group',d_dose_ph:'Copy from the hospital formulary or the leaflet',d_w:'What to monitor',restore_orig:'Restore original text',
+dis_title:n=>`Discharge ${n}`,dis_info:'The patient leaves the admitted list, the dose schedule and the handover, and the whole file moves to the patient archive.',dis_date:'Discharge date',dis_type:'Discharge type',dis_note:'Discharge notes',dis_ph:'e.g. discharge meds given, clinic follow-up in 2 weeks',dis_ok:'Confirm discharge',readmitted:'Patient re-admitted',
+obs_routine:'Routine',obs_q15:'Every 15 min',obs_o11:'Constant 1:1',
+r_fall:'Fall risk',r_abscond:'Absconding risk',r_aggr:'Aggression risk',r_selfharm:'Self-harm risk',r_diet:'Special diet',
+mood1:'Very low',mood2:'Low',mood3:'Stable',mood4:'Good',mood5:'Excellent',
+tag_general:'General',tag_behavior:'Behaviour',tag_sleep:'Sleep',tag_food:'Eating',tag_visit:'Visit',tag_therapy:'Therapy session',tag_incident:'Incident',tag_discharge:'Discharge',
+rt_po:'Oral',rt_im:'IM injection',rt_iv:'IV',rt_sl:'Sublingual',rt_depot:'Long-acting depot',u_unit:'unit',u_tab:'tablet',
+dt_dr:'Doctor’s order',dt_tr:'Transferred',dt_ama:'Against medical advice',dt_other:'Other',
+pal_lav:'Lavender',pal_mint:'Mint',pal_coral:'Coral',pal_ocean:'Ocean',pal_night:'Night',
+def_unit:'Psychiatric Department',def_hosp:'Fakeeh Hospital',s_hosp:'Hospital',def_name:'Jouri Abdullatif',sample:'Sample data'
+},ar:{
+lang_btn:'English',themes:'الثيمات',synced_local:'محفوظ على هذا الجهاز',synced_cloud:'محفوظ في حسابك بأمان',
+morning:'صباح الخير',evening:'مساء الخير',st_p:'مرضى تحت رعايتك',st_d:'جرعات أُعطيت اليوم',st_t:'مهام متبقية',st_o:'مراقبة مستمرة ١:١',
+demo_msg:'تشاهدين بيانات تجريبية للتعرّف على التطبيق، ولن تُحفظ.',demo_btn:'ابدئي ملفّك الحقيقي',
+tab_today:'اليوم',tab_patients:'المرضى',tab_tasks:'المهام',tab_guide:'الأدوية',tab_handover:'تسليم المناوبة',tab_archive:'أرشيف المرضى',
+gate_hi:'أهلًا بعودتك',gate_tap:'اضغطي على حسابك للدخول',signout:'تسجيل الخروج',
+late_n:n=>`${n} جرعات متأخرة تحتاج انتباهك`,on_time:'جدول اليوم في موعده',today_sub:'سجّلي كل جرعة لحظة إعطائها، والمتأخرة تظهر بالأحمر.',
+new_task:'مهمة جديدة',doses_today:'جرعات اليوم',no_doses:'لا توجد جرعات مجدولة. أضيفي مريضًا وأدويته من تبويب المرضى.',my_tasks:'مهامي اليوم',no_tasks:'لا مهام لليوم.',
+room:'غرفة',s_given:'أُعطيت',s_refused:'رفض',s_held:'مؤجّلة',s_late:'متأخرة',s_due:'حان وقتها',s_up:'قادمة',b_given:'أُعطيت',b_refused:'رفض',b_held:'تأجيل',
+done:'تم',no_time:'بدون وقت',daily:'يومية',urgent:'عاجلة',del:'حذف',
+patients_sub:n=>`${n} مريض منوّم · اضغطي على البطاقة لفتح الملف`,new_patient:'مريض جديد',search_p:'ابحثي بالاسم أو رقم الغرفة أو التشخيص',no_patients:'لا يوجد مرضى منوّمون. اضغطي «مريض جديد».',
+allergy:'حساسية',meds_doses:(m,g,d)=>`${m} أدوية · ${g}/${d} جرعات اليوم`,mood7:'المزاج آخر ٧ أيام',
+tasks_left:n=>`${n} مهام متبقية اليوم`,tasks_sub:'المهام اليومية تتكرر تلقائيًا كل يوم.',all_done:'أنجزتِ كل مهام اليوم.',completed:'مُنجزة',
+meds_title:'الأدوية',meds_sub:'راجعي أنواع الأدوية وأضرارها وجرعاتها، ومن يأخذها من مرضاك الآن. المرجع النهائي نشرة الدواء وسياسة المستشفى وتعليمات الطبيب.',
+add_drug:'إضافة دواء للدليل',search_d:'ابحثي باسم الدواء بالعربي أو الإنجليزي',
+g_all:'الكل',g_mine:'أدوية مرضاي',g_ap:'مضادات الذهان',g_ms:'مثبّتات المزاج',g_ad:'مضادات الاكتئاب',g_sed:'المهدّئات',g_other:'أخرى',
+edit:'تعديل',used_by:n=>`يأخذه ${n} من مرضاك`,side:'الأضرار والآثار الجانبية',watch:'راقبي',appr_dose:'الجرعات المعتمدة',no_dose:'لم تُضف بعد. اضغطي «تعديل» وانقليها من دليل المستشفى.',
+prn:'عند الحاجة',per_day:n=>`× ${n} يوميًا`,no_match:'لا توجد أدوية مطابقة.',
+hand_title:'تقرير تسليم المناوبة',hand_sub:'يُجهَّز تلقائيًا من المزاج والجرعات والملاحظات والمهام. عدّلي عليه ثم انسخيه.',copy:'نسخ التقرير',copied:'تم النسخ',copy_fail:'حدّدي النص وانسخيه',
+h_head:'تقرير تسليم المناوبة',h_nurse:'الممرضة',h_risk:'المخاطر',h_mood:'المزاج اليوم',h_follow:'جرعات تحتاج متابعة',h_notgiven:'لم تُعطَ',h_open:'مهام لم تُنجز:',
+arch_title:'أرشيف المرضى',arch_sub:n=>`${n} مريض خرجوا · ملفاتهم وأدويتهم وملاحظاتهم محفوظة للرجوع إليها`,search_a:'ابحثي بالاسم أو رقم الملف',disch_on:'خرج',open_file:'فتح الملف',arch_empty:'الأرشيف فارغ. عند خروج مريض يُنقل ملفه إلى هنا.',
+close:'إغلاق',edit_patient:'تعديل بيانات المريض',f_name:'الاسم أو الأحرف الأولى',f_room:'رقم الغرفة',f_mrn:'رقم الملف',f_dx:'التشخيص',f_obs:'مستوى المراقبة',f_allergy:'الحساسية',none:'لا يوجد',f_risks:'المخاطر والتنبيهات',
+del_patient:'حذف المريض',confirm_again:'اضغطي مرة أخرى للتأكيد',save:'حفظ',no_dx:'بدون تشخيص',file:'ملف',
+readmit:'إعادة تنويم',discharge:'خروج المريض',disch_date:d=>`خرج بتاريخ ${d}`,mood_today:'مزاج المريض اليوم',meds_h:'الأدوية والجرعات',add_med:'إضافة دواء',
+times_day:(n,l)=>`${n} مرات يوميًا: ${l}`,prn_full:'عند الحاجة (PRN)',possible:'الأضرار المحتملة',note:'ملاحظة',no_meds:'لا أدوية مسجّلة.',
+nursing_notes:'ملاحظات التمريض',note_type:'نوع الملاحظة',note_ph:'اكتبي ملاحظة جانبية…',add_note:'إضافة الملاحظة',no_notes:'لا ملاحظات بعد.',
+edit_med:'تعديل الدواء',new_med_for:n=>`دواء جديد لـ ${n}`,m_name:'اسم الدواء',m_dose:'الجرعة',m_unit:'الوحدة',m_route:'طريقة الإعطاء',m_prn:'عند الحاجة فقط (PRN)',m_times:'أوقات الجرعات خلال اليوم',add_time:'إضافة وقت جرعة',dose_time:'وقت الجرعة',
+m_side_ph:'تُعبّأ تلقائيًا من دليل الأدوية عند اختيار الدواء',m_note:'ملاحظة على الدواء',m_note_ph:'مثال: يُعطى بعد الأكل',back:'رجوع',save_med:'حفظ الدواء',
+t_task:'المهمة',t_ph:'مثال: قياس الضغط',t_time:'الوقت',t_patient:'المريض (اختياري)',t_daily:'تتكرر يوميًا',add:'إضافة',
+settings:'الثيمات والإعدادات',pick_theme:'اختاري ثيم الألوان',s_name:'اسمك',s_title:'اللقب',s_unit:'القسم',s_photo:'الصورة الشخصية',wipe:'مسح كل البيانات',wipe_c:'اضغطي مرة أخرى خلال ٤ ثوانٍ للتأكيد',
+privacy:'بياناتك خاصة بك ولا يراها غيرك حتى لو شاركتِ رابط التطبيق. يُفضّل استخدام الأحرف الأولى ورقم الغرفة بدل الأسماء الكاملة، والالتزام بسياسة المستشفى في خصوصية المرضى.',
+d_edit:n=>`تعديل ${n}`,d_new:'دواء جديد للدليل',d_n:'الاسم العلمي (إنجليزي)',d_a:'الاسم بالعربي',d_c:'النوع / الفئة',d_g:'المجموعة',d_dose_ph:'انقليها من دليل أدوية المستشفى أو النشرة',d_w:'ما يجب مراقبته',restore_orig:'استرجاع النص الأصلي',
+dis_title:n=>`خروج ${n}`,dis_info:'سيُشطب المريض من قائمة المنوّمين وجدول الجرعات والتسليم، ويُنقل ملفه كاملًا إلى أرشيف المرضى.',dis_date:'تاريخ الخروج',dis_type:'نوع الخروج',dis_note:'ملاحظات الخروج',dis_ph:'مثال: صُرفت أدوية الخروج، موعد العيادة بعد أسبوعين',dis_ok:'تأكيد الخروج',readmitted:'أُعيد تنويم المريض',
+obs_routine:'ملاحظة روتينية',obs_q15:'كل ١٥ دقيقة',obs_o11:'مراقبة مستمرة ١:١',
+r_fall:'خطر سقوط',r_abscond:'خطر هروب',r_aggr:'خطر عدوانية',r_selfharm:'خطر إيذاء النفس',r_diet:'حمية خاصة',
+mood1:'متدنٍّ جدًا',mood2:'متدنٍّ',mood3:'مستقر',mood4:'جيد',mood5:'ممتاز',
+tag_general:'عامة',tag_behavior:'سلوك',tag_sleep:'نوم',tag_food:'أكل',tag_visit:'زيارة',tag_therapy:'جلسة علاجية',tag_incident:'حادثة',tag_discharge:'خروج',
+rt_po:'فموي',rt_im:'حقن عضلي',rt_iv:'حقن وريدي',rt_sl:'تحت اللسان',rt_depot:'حقن طويل المفعول',u_unit:'وحدة',u_tab:'قرص',
+dt_dr:'بأمر الطبيب',dt_tr:'تحويل لقسم أو مستشفى آخر',dt_ama:'على مسؤولية المريض',dt_other:'أخرى',
+pal_lav:'لافندر هادئ',pal_mint:'نعناع',pal_coral:'مرجاني',pal_ocean:'محيط',pal_night:'ليل',
+def_unit:'قسم الطب النفسي',def_hosp:'مستشفى فقيه',s_hosp:'المستشفى',def_name:'جوري عبداللطيف',sample:'بيانات تجريبية'
+}};
+const LSS='sakina-set2';
+let SET={lang:'en',pal:'lav',title:'RN.',name:{},unit:{},hosp:{},photo:''};
+try{Object.assign(SET,JSON.parse(localStorage.getItem(LSS)||'{}'))}catch(e){}
+SET.hosp=SET.hosp||{};if(SET.title==='RN')SET.title='RN.';
+const saveSet=()=>{try{localStorage.setItem(LSS,JSON.stringify(SET))}catch(e){}};
+const t=(k,...a)=>{const v=L[SET.lang][k]??L.en[k]??k;return typeof v==='function'?v(...a):v};
+const li=()=>SET.lang==='ar'?1:0;
+const nurseName=()=>SET.name[SET.lang]||t('def_name');
+const unitName=()=>SET.unit[SET.lang]||t('def_unit');
+const hospName=()=>SET.hosp[SET.lang]||t('def_hosp');
+const fmtT=x=>{let[h,m]=String(x).split(':').map(Number);const ap=h<12?(li()?'ص':'AM'):(li()?'م':'PM');h=h%12||12;return h+':'+pad(m||0)+' '+ap};
+const fmtD=k=>{const[y,m,d]=String(k).split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(li()?'ar-SA-u-ca-gregory':'en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const fmtTs=ts=>{const d=new Date(ts);return (dkey(d)===dkey()?'':d.toLocaleDateString(li()?'ar-SA-u-ca-gregory':'en-GB',{day:'numeric',month:'short'})+' · ')+fmtT(pad(d.getHours())+':'+pad(d.getMinutes()))};
+
+const OBS=['routine','q15','o11'];
+const RISKS=['fall','abscond','aggr','selfharm','diet'];
+const MC=['','#e0435a','#f08a3c','#e8b812','#5fbf6e','#16a06b'];
+const TAGS=['general','behavior','sleep','food','visit','therapy','incident'];
+const ROUTES=['po','im','iv','sl','depot'];
+const UNITS=['mg','mcg','ml','unit','tab'];
+const DTYPES=['dr','tr','ama','other'];
+const GROUPS=['ap','ms','ad','sed','other'];
+const PALS=[['lav','#5b43d6'],['mint','#0b8a7a'],['coral','#d9465f'],['ocean','#1c5bd0'],['night','#2b2a55']];
+const uLab=u=>u==='unit'||u==='tab'?t('u_'+u):u;
+
+/* built-in guide: name, arabic, group, class[en,ar], side[en,ar], watch[en,ar] */
+const DR=[
+['Haloperidol','هالوبيريدول','ap',['Typical antipsychotic','مضاد ذهان تقليدي'],['Stiffness, tremor and restlessness (extrapyramidal effects), acute dystonia, tardive dyskinesia, QT prolongation, rarely neuroleptic malignant syndrome','تيبّس ورعشة وتململ (أعراض خارج هرمية)، تشنج عضلي حاد، خلل الحركة المتأخر، إطالة QT، ونادرًا متلازمة الذهان الخبيثة'],['Temperature and rigidity, movement effects, ECG','الحرارة والتيبّس، الأعراض الحركية، تخطيط القلب']],
+['Zuclopenthixol','زوكلوبنتيكسول','ap',['Typical antipsychotic (oral/depot)','مضاد ذهان تقليدي (أقراص/حقن)'],['Movement effects, drowsiness, dizziness, dry mouth','أعراض حركية، نعاس، دوخة، جفاف الفم'],['Movement effects, level of consciousness after injection','الأعراض الحركية، مستوى الوعي بعد الحقن']],
+['Risperidone','ريسبيريدون','ap',['Atypical antipsychotic','مضاد ذهان غير تقليدي'],['Movement effects at higher doses, raised prolactin (galactorrhoea, menstrual changes), weight gain, dizziness','أعراض حركية بالجرعات الأعلى، ارتفاع البرولاكتين (إفراز حليب، اضطراب الدورة)، زيادة الوزن، دوخة'],['Movement effects, weight','الأعراض الحركية، الوزن']],
+['Paliperidone','باليبيريدون','ap',['Atypical antipsychotic (long-acting injection)','مضاد ذهان غير تقليدي (حقن طويلة المفعول)'],['Similar to risperidone: movement effects, raised prolactin, injection-site pain, weight gain','مشابهة للريسبيريدون: أعراض حركية، ارتفاع البرولاكتين، ألم مكان الحقن، زيادة الوزن'],['Injection site, movement effects','مكان الحقن، الأعراض الحركية']],
+['Olanzapine','أولانزابين','ap',['Atypical antipsychotic','مضاد ذهان غير تقليدي'],['Increased appetite and weight, drowsiness, raised blood sugar and lipids, postural dizziness','زيادة الشهية والوزن، نعاس، ارتفاع السكر والدهون، دوخة عند الوقوف'],['Weight and glucose, sedation','الوزن والسكر، النعاس']],
+['Quetiapine','كويتيابين','ap',['Atypical antipsychotic','مضاد ذهان غير تقليدي'],['Drowsiness, postural hypotension, weight gain, dry mouth, constipation','نعاس، هبوط الضغط عند الوقوف، زيادة الوزن، جفاف الفم، إمساك'],['Blood pressure and fall risk, weight','الضغط وخطر السقوط، الوزن']],
+['Aripiprazole','أريبيبرازول','ap',['Atypical antipsychotic','مضاد ذهان غير تقليدي'],['Akathisia (inner restlessness), insomnia, nausea, headache, anxiety','تململ وعدم القدرة على الجلوس، أرق، غثيان، صداع، قلق'],['Restlessness, sleep','التململ، النوم']],
+['Clozapine','كلوزابين','ap',['Antipsychotic for resistant illness','مضاد ذهان للحالات المقاومة'],['Low white cells (neutropenia/agranulocytosis), hypersalivation, constipation that can be severe, sedation, tachycardia, seizures, myocarditis, weight gain','نقص كريات الدم البيضاء (العدلات)، سيلان اللعاب، إمساك قد يكون شديدًا، نعاس، تسارع القلب، نوبات تشنج، التهاب عضلة القلب، زيادة الوزن'],['Regular blood counts, fever and sore throat, bowels, pulse','تحاليل الدم الدورية، الحرارة والتهاب الحلق، الإمساك، النبض']],
+['Lithium','ليثيوم','ms',['Mood stabiliser','مثبّت مزاج'],['Fine tremor, thirst and frequent urination, nausea, weight gain, hypothyroidism. Toxicity signs: vomiting and diarrhoea, coarse tremor, unsteadiness, confusion','رعشة خفيفة، عطش وكثرة التبول، غثيان، زيادة الوزن، قصور الغدة الدرقية. علامات التسمم: قيء وإسهال، رعشة خشنة، ترنّح، تشوّش'],['Lithium blood level, fluid intake, kidneys and thyroid, toxicity signs','مستوى الليثيوم بالدم، شرب السوائل، الكلى والغدة، علامات التسمم']],
+['Sodium valproate','فالبروات الصوديوم','ms',['Mood stabiliser / anticonvulsant','مثبّت مزاج / مضاد صرع'],['Nausea, tremor, weight gain, hair loss, liver injury, pancreatitis, low platelets','غثيان، رعشة، زيادة الوزن، تساقط الشعر، أذى الكبد، التهاب البنكرياس، نقص الصفائح'],['Liver function, platelets, abdominal pain','وظائف الكبد، الصفائح، ألم البطن']],
+['Carbamazepine','كاربامازيبين','ms',['Mood stabiliser / anticonvulsant','مثبّت مزاج / مضاد صرع'],['Dizziness and unsteadiness, double vision, low sodium, potentially serious rash, blood disorders, many drug interactions','دوخة وترنّح، ازدواج الرؤية، نقص الصوديوم، طفح جلدي قد يكون خطيرًا، اضطرابات الدم، تداخلات دوائية كثيرة'],['Rash, sodium, blood count','الطفح الجلدي، الصوديوم، تعداد الدم']],
+['Lamotrigine','لاموتريجين','ms',['Mood stabiliser','مثبّت مزاج'],['Rash that can be serious, especially with fast dose increases; dizziness, headache, nausea','طفح جلدي قد يكون خطيرًا خاصة مع رفع الجرعة بسرعة، دوخة، صداع، غثيان'],['Any rash: report to the doctor at once','أي طفح جلدي — يُبلَّغ الطبيب فورًا']],
+['Sertraline','سيرترالين','ad',['Antidepressant (SSRI)','مضاد اكتئاب (SSRI)'],['Nausea, diarrhoea, insomnia or drowsiness, headache, sexual dysfunction, early increase in anxiety','غثيان، إسهال، أرق أو نعاس، صداع، ضعف جنسي، زيادة القلق في البداية'],['Changes in mood and thinking in the first weeks, signs of serotonin syndrome','تغيّر المزاج والأفكار في الأسابيع الأولى، علامات متلازمة السيروتونين']],
+['Fluoxetine','فلوكسيتين','ad',['Antidepressant (SSRI)','مضاد اكتئاب (SSRI)'],['Insomnia and agitation, nausea, headache, reduced appetite, sexual dysfunction','أرق وتوتر، غثيان، صداع، فقدان الشهية، ضعف جنسي'],['Sleep, early mood changes','النوم، تغيّر المزاج في البداية']],
+['Escitalopram','إسيتالوبرام','ad',['Antidepressant (SSRI)','مضاد اكتئاب (SSRI)'],['Nausea, sweating, sexual dysfunction, insomnia, QT prolongation at high doses','غثيان، تعرّق، ضعف جنسي، أرق، إطالة QT بالجرعات العالية'],['Early mood changes, heart at high doses','تغيّر المزاج في البداية، القلب عند الجرعات العالية']],
+['Venlafaxine','فينلافاكسين','ad',['Antidepressant (SNRI)','مضاد اكتئاب (SNRI)'],['Nausea, sweating, raised blood pressure, withdrawal symptoms if stopped suddenly','غثيان، تعرّق، ارتفاع الضغط، أعراض انسحاب عند الإيقاف المفاجئ'],['Blood pressure, doses not missed','ضغط الدم، الالتزام بالجرعات']],
+['Mirtazapine','ميرتازابين','ad',['Antidepressant','مضاد اكتئاب'],['Drowsiness, increased appetite and weight, dry mouth, dizziness','نعاس، زيادة الشهية والوزن، جفاف الفم، دوخة'],['Sedation, weight','النعاس، الوزن']],
+['Lorazepam','لورازيبام','sed',['Sedative (benzodiazepine)','مهدّئ (بنزوديازيبين)'],['Drowsiness, dizziness, breathing depression especially with other sedatives, dependence with long use','نعاس، دوخة، ضعف التنفس خاصة مع مهدئات أخرى، اعتماد عند الاستخدام الطويل'],['Breathing and consciousness, fall risk','التنفس ومستوى الوعي، خطر السقوط']],
+['Diazepam','ديازيبام','sed',['Long-acting benzodiazepine','مهدّئ (بنزوديازيبين) طويل المفعول'],['Drowsiness, unsteadiness, breathing depression, dependence','نعاس، ترنّح، ضعف التنفس، اعتماد'],['Breathing and consciousness, falls','التنفس والوعي، السقوط']],
+['Clonazepam','كلونازيبام','sed',['Sedative (benzodiazepine)','مهدّئ (بنزوديازيبين)'],['Drowsiness, unsteadiness, poor concentration, dependence','نعاس، ترنّح، ضعف التركيز، اعتماد'],['Consciousness, falls','الوعي، السقوط']],
+['Promethazine','بروميثازين','sed',['Sedating antihistamine','مضاد هيستامين مهدّئ'],['Drowsiness, dry mouth, dizziness, blurred vision','نعاس، جفاف الفم، دوخة، تشوّش الرؤية'],['Consciousness, blood pressure','مستوى الوعي، الضغط']],
+['Procyclidine','بروسيكليدين','other',['Anticholinergic for movement side effects','مضاد للأعراض الحركية'],['Dry mouth, blurred vision, constipation, urinary retention, confusion','جفاف الفم، تشوّش الرؤية، إمساك، احتباس البول، تشوّش ذهني'],['Bowels and urine, confusion in older adults','الإمساك والتبول، التشوّش عند كبار السن']],
+['Trihexyphenidyl','تراي هكسيفينيديل','other',['Anticholinergic for movement side effects','مضاد للأعراض الحركية'],['Dry mouth, blurred vision, constipation, urinary retention, confusion','جفاف الفم، تشوّش الرؤية، إمساك، احتباس البول، تشوّش'],['Bowels and urine, possible misuse','الإمساك والتبول، احتمال سوء الاستخدام']]
+];
+
+/* ---------- data ---------- */
+const LS='sakina-v1',TABS=['today','patients','tasks','guide','handover','archive'];
+let S={patients:[],tasks:[],drugs:[],demo:false};
+let tab='today',q='',gq='',gf='all',openPid=null,db=null,base='',pending={},timer=0,busy=false;
+
+const allDrugs=()=>{const c=S.drugs||[],i=li();
+  const o=DR.map(d=>{const x=c.find(y=>y.base===d[0]);return x?{...x}:{n:d[0],a:d[1],g:d[2],c:d[3][i],s:d[4][i],w:d[5][i],dose:'',id:null,base:d[0]}});
+  return o.concat(c.filter(y=>!y.base).map(x=>({...x})))};
+const findDrug=n=>{n=String(n||'').trim().toLowerCase();if(!n)return null;return allDrugs().find(d=>d.n.toLowerCase()===n||d.a===n||n.startsWith(d.n.toLowerCase())||(d.a&&n.startsWith(d.a)))};
+
+/* convert anything saved by the first version (Arabic labels) to keys */
+const AR={risk:{'خطر سقوط':'fall','خطر هروب':'abscond','خطر عدوانية':'aggr','خطر إيذاء النفس':'selfharm','حمية خاصة':'diet'},tag:{'عامة':'general','سلوك':'behavior','نوم':'sleep','أكل':'food','زيارة':'visit','جلسة علاجية':'therapy','حادثة':'incident','خروج':'discharge'},route:{'فموي':'po','حقن عضلي':'im','حقن وريدي':'iv','تحت اللسان':'sl','حقن طويل المفعول':'depot'},unit:{'وحدة':'unit','قرص':'tab'}};
+function norm(p){p.risks=(p.risks||[]).map(r=>AR.risk[r]||r);(p.notes||[]).forEach(n=>n.tag=AR.tag[n.tag]||n.tag);(p.meds||[]).forEach(m=>{m.route=AR.route[m.route]||m.route;m.unit=AR.unit[m.unit]||m.unit});return p}
+const tagLab=k=>TAGS.includes(k)||k==='discharge'?t('tag_'+k):k;
+const routeLab=k=>ROUTES.includes(k)?t('rt_'+k):(k||'');
+const riskLab=k=>RISKS.includes(k)?t('r_'+k):k;
+
+function demoData(){
+  const k=dkey(),ts=Date.now(),i=li();
+  const mk=(name,room,dx,obs,risks,allergy,meds,notes,mood)=>({id:nid(),name:name[i],room,mrn:'',dx:dx[i],obs,risks,allergy:allergy[i]||'',mood:{[k]:mood},meds:meds.map(m=>({id:nid(),route:'po',unit:'mg',...m})),notes:notes.map((n,j)=>({t:ts-(j+1)*3600e3,tag:n[0],text:n[1][i]})),log:{}});
+  const ps=[
+   mk(['N. A.','ن. ع.'],'204',['Bipolar disorder','اضطراب ثنائي القطب'],'q15',['fall'],['Penicillin','بنسلين'],[{name:'Lithium',dose:'400',times:['08:00','20:00']},{name:'Quetiapine',dose:'100',times:['22:00']}],[['sleep',['Slept 5 hours, woke twice.','نامت ٥ ساعات متقطعة، استيقظت مرتين.']],['behavior',['Calm this morning, joining activities.','هادئة صباحًا، تتفاعل مع الأنشطة.']]],3),
+   mk(['S. M.','س. م.'],'207',['Schizophrenia','فصام'],'o11',['aggr','abscond'],['',''],[{name:'Olanzapine',dose:'10',times:['09:00','21:00']},{name:'Procyclidine',dose:'5',times:['09:00']},{name:'Lorazepam',dose:'1',times:[],prn:true}],[['behavior',['Refused breakfast, talking loudly to himself.','رفض الإفطار، يتحدث مع نفسه بصوت مرتفع.']]],2),
+   mk(['H. Q.','ه. ق.'],'211',['Severe depression','اكتئاب شديد'],'q15',['selfharm'],['',''],[{name:'Sertraline',dose:'50',times:['08:00']},{name:'Mirtazapine',dose:'15',times:['21:00']}],[['visit',['Sister visited for 30 minutes; it went well.','زارتها أختها ٣٠ دقيقة، كانت الزيارة إيجابية.']],['food',['Ate half of lunch.','أكلت نصف وجبة الغداء.']]],2),
+   mk(['F. R.','ف. ر.'],'215',['Generalised anxiety disorder','اضطراب قلق عام'],'routine',[],['',''],[{name:'Escitalopram',dose:'10',times:['08:00']}],[['therapy',['Attended and joined in group therapy.','حضرت الجلسة الجماعية وشاركت.']]],4)];
+  ps[0].log[k+'|'+ps[0].meds[0].id+'|08:00']='given';ps[2].log[k+'|'+ps[2].meds[0].id+'|08:00']='given';
+  const ar=mk(['A. H.','ع. ح.'],'209',['Acute psychotic episode','نوبة ذهانية حادة'],'routine',[],['',''],[{name:'Risperidone',dose:'2',times:['20:00']}],[['general',['Clear improvement, cooperating with the plan.','تحسّن واضح ومتعاون مع الخطة العلاجية.']]],4);
+  ar.out={date:dkey(new Date(ts-2*864e5)),t:ts-2*864e5,type:'dr',note:['Clinic follow-up in 2 weeks','موعد العيادة بعد أسبوعين'][i]};
+  const tk=[[['Vital signs for all patients','قياس العلامات الحيوية لجميع المرضى'],'08:00',null,'high',true],[['Lithium level blood draw','سحب مستوى الليثيوم'],'10:00',ps[0].id,'high',false],[['15-minute observation round: update the log','جولة المراقبة كل ١٥ دقيقة — تحديث السجل'],'11:00',null,'normal',true],[['Prepare files for the team meeting','تحضير ملفات اجتماع الفريق العلاجي'],'13:00',null,'normal',false],[['Weekly weight','قياس الوزن الأسبوعي'],'16:00',ps[1].id,'normal',false]];
+  return {patients:[...ps,ar],tasks:tk.map(([ti,time,pid,pri,daily])=>({id:nid(),title:ti[i],time,pid,pri,daily,date:k,doneOn:{}}))};
+}
+try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v){S.patients=(v.patients||[]).map(norm);S.tasks=v.tasks||[];S.drugs=v.drugs||[];S.started=v.started}}catch(e){}
+if(!S.started&&!S.patients.length&&!S.tasks.length){Object.assign(S,demoData());S.demo=true}
+try{const h=location.hash.slice(1);if(TABS.includes(h))tab=h}catch(e){}
+
+const local=()=>{if(S.demo)return;try{localStorage.setItem(LS,JSON.stringify({patients:S.patients,tasks:S.tasks,drugs:S.drugs||[],started:true}))}catch(e){}};
+let syncK='synced_local';const setSync=k=>{syncK=k;$('#sync').textContent=t(k)};
+function queue(path,data){if(S.demo)return;pending[path]=data===null?null:JSON.parse(JSON.stringify(data));clearTimeout(timer);timer=setTimeout(flush,700)}
+async function flush(){if(!db||busy)return;busy=true;try{while(Object.keys(pending).length){const [p,d]=Object.entries(pending)[0];delete pending[p];const ref=db.doc(base+'/'+p);try{d===null?await ref.delete():await ref.set(d)}catch(e){setSync('synced_local')}}}finally{busy=false}}
+const putP=p=>{local();queue('patients/'+p.id,p)};
+const putT=x=>{local();queue('lists/tasks/'+x.id,x)};
+const putD=d=>{local();queue('lists/drugs/'+d.id,d)};
+async function cloud(){
+  if(!window.claude||!window.claude.use)return;
+  try{
+    const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!d||!u)return;
+    const id=await u.id();if(!id)return;
+    base='data/users/'+id;
+    const [ps,ts,dr]=await Promise.all([d.collection(base+'/patients').get(),d.collection(base+'/lists/tasks').get(),d.collection(base+'/lists/drugs').get()]);
+    db=d;
+    if(ps.docs.length||ts.docs.length||dr.docs.length){
+      const cl=x=>JSON.parse(JSON.stringify(x.data()));
+      S.patients=ps.docs.map(x=>norm(cl(x)));S.tasks=ts.docs.map(cl);S.drugs=dr.docs.map(cl);S.demo=false;S.started=true;local();render();
+    }else if(!ps.metadata?.fromCache&&!S.demo){S.patients.forEach(p=>queue('patients/'+p.id,p));S.tasks.forEach(x=>queue('lists/tasks/'+x.id,x));(S.drugs||[]).forEach(x=>queue('lists/drugs/'+x.id,x))}
+    setSync('synced_cloud');flush();
+  }catch(e){setSync('synced_local')}
+}
+
+/* ---------- helpers ---------- */
+const P=id=>S.patients.find(p=>p.id===id);
+const act=()=>S.patients.filter(p=>!p.out);
+const initials=n=>String(n||'?').replace(/[.\s]+/g,' ').trim().split(' ').slice(0,2).map(w=>w[0]).join('');
+function doses(){const k=dkey(),out=[];for(const p of act())for(const m of p.meds||[])if(!m.prn)for(const x of m.times||[])out.push({p,m,t:x,st:(p.log||{})[k+'|'+m.id+'|'+x]||''});return out.sort((a,b)=>toMin(a.t)-toMin(b.t))}
+function dState(d){if(d.st)return d.st;const df=toMin(d.t)-nowMin();if(df<-60)return 'late';if(df<=60)return 'due';return ''}
+const todayTasks=()=>{const k=dkey();return S.tasks.filter(x=>x.daily||x.date===k).sort((a,b)=>toMin(a.time||'23:59')-toMin(b.time||'23:59'))};
+const isDone=x=>!!(x.doneOn||{})[dkey()];
+function prune(p){const lim=dkey(new Date(Date.now()-14*864e5));for(const k in p.log||{})if(k.slice(0,10)<lim)delete p.log[k];for(const k in p.mood||{})if(k<lim)delete p.mood[k];if((p.notes||[]).length>300)p.notes=p.notes.slice(-300)}
+const obsChip=o=>`<span class="chip ${o==='o11'?'r':o==='q15'?'y':'g'}">${t('obs_'+o)}</span>`;
+
+/* ---------- chrome ---------- */
+function chrome(){
+  const r=document.documentElement;r.lang=SET.lang;r.dir=li()?'rtl':'ltr';r.dataset.pal=SET.pal||'lav';
+  document.title=(SET.title?SET.title+' ':'')+nurseName()+' · '+hospName();
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  const who=(SET.title?SET.title+' ':'')+nurseName();
+  document.querySelectorAll('.who').forEach(e=>e.textContent=who);
+  document.querySelectorAll('.unit').forEach(e=>e.textContent=unitName());
+  document.querySelectorAll('.hosp').forEach(e=>e.textContent=hospName());
+  document.querySelectorAll('.pic').forEach(e=>{e.src=SET.photo||'photo.jpg';e.alt=who});
+  $('#sync').textContent=t(syncK);
+}
+function header(){
+  const h=new Date().getHours();
+  $('#greet').textContent=(h<12?t('morning'):t('evening'))+(li()?'، ':', ')+(SET.title?SET.title+' ':'')+nurseName().split(' ')[0];
+  $('#sub').textContent=hospName()+' · '+unitName()+' · '+new Date().toLocaleDateString(li()?'ar-SA-u-ca-gregory':'en-GB',{weekday:'long',day:'numeric',month:'long'});
+  const ds=doses();
+  $('#stP').textContent=act().length;
+  $('#stD').textContent=ds.filter(d=>d.st==='given').length+' / '+ds.length;
+  $('#stT').textContent=todayTasks().filter(x=>!isDone(x)).length;
+  $('#stO').textContent=act().filter(p=>p.obs==='o11').length;
+  $('#demo').hidden=!S.demo;
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab))
+}
+
+/* ---------- views ---------- */
+function doseRow(d){
+  const s=dState(d),lab=t({given:'s_given',refused:'s_refused',held:'s_held',late:'s_late',due:'s_due'}[s]||'s_up');
+  const b=(v,k)=>`<button data-act="dose" data-p="${d.p.id}" data-m="${d.m.id}" data-t="${esc(d.t)}" data-v="${v}" class="${d.st===v?'on':''}">${t(k)}</button>`;
+  return `<div class="dose ${s}"><div class="t">${fmtT(d.t)}</div><div><b>${esc(d.m.name)} ${esc(d.m.dose)} ${esc(uLab(d.m.unit))}</b><span class="mute">${esc(d.p.name)} · ${t('room')} ${esc(d.p.room)} · ${esc(routeLab(d.m.route))} · ${lab}</span></div><div class="acts">${b('given','b_given')}${b('refused','b_refused')}${b('held','b_held')}</div></div>`
+}
+function taskRow(x){const p=x.pid&&P(x.pid);return `<div class="task ${isDone(x)?'done':''}"><input type="checkbox" data-act="tdone" data-id="${x.id}" ${isDone(x)?'checked':''} aria-label="${t('done')}"><div class="tt"><b>${esc(x.title)}</b><div class="mute">${x.time?fmtT(x.time):t('no_time')}${p?' · '+esc(p.name):''}${x.daily?' · '+t('daily'):''} ${x.pri==='high'?`<span class="chip r">${t('urgent')}</span>`:''}</div></div><button class="x" data-act="tdel" data-id="${x.id}">${t('del')}</button></div>`}
+
+function vToday(){
+  const ds=doses(),tt=todayTasks(),late=ds.filter(d=>dState(d)==='late').length;
+  return `<div class="head"><div><h2>${late?t('late_n',late):t('on_time')}</h2><p>${t('today_sub')}</p></div><button class="pri" data-act="addTask">${t('new_task')}</button></div>
+  <div class="two"><section class="card"><h3 style="font-size:19px;margin-bottom:6px">${t('doses_today')}</h3>${ds.length?ds.map(doseRow).join(''):`<div class="empty">${t('no_doses')}</div>`}</section>
+  <section class="card"><h3 style="font-size:19px;margin-bottom:6px">${t('my_tasks')}</h3>${tt.length?tt.map(taskRow).join(''):`<div class="empty">${t('no_tasks')}</div>`}</section></div>`
+}
+function pCard(p){
+  const days=[...Array(7)].map((_,i)=>dkey(new Date(Date.now()-(6-i)*864e5)));
+  const ds=doses().filter(d=>d.p===p),g=ds.filter(d=>d.st==='given').length;
+  return `<button class="pc" data-act="openP" data-id="${p.id}"><div class="row"><div style="display:flex;gap:12px;align-items:center"><span class="av">${esc(initials(p.name))}</span><div><h3 style="font-size:19px">${esc(p.name)}</h3><div class="mute">${t('room')} ${esc(p.room)} · ${esc(p.dx||'—')}</div></div></div>${obsChip(p.obs)}</div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">${(p.risks||[]).map(r=>`<span class="chip r">${esc(riskLab(r))}</span>`).join('')}${p.allergy?`<span class="chip y">${t('allergy')}: ${esc(p.allergy)}</span>`:''}<span class="chip">${t('meds_doses',(p.meds||[]).length,g,ds.length)}</span></div>
+  <div class="moods">${days.map(k=>`<i style="${p.mood&&p.mood[k]?'background:'+MC[p.mood[k]]:''}"></i>`).join('')}</div><div class="mute" style="font-size:13px;margin-top:4px">${t('mood7')}</div></button>`
+}
+function vPatients(){
+  const list=act().filter(p=>!q||(p.name+' '+p.room+' '+p.dx).toLowerCase().includes(q.toLowerCase()));
+  return `<div class="head"><div><h2>${t('tab_patients')}</h2><p>${t('patients_sub',act().length)}</p></div><button class="pri" data-act="addP">${t('new_patient')}</button></div>
+  <input id="q" type="search" placeholder="${t('search_p')}" value="${esc(q)}" style="margin-bottom:14px">
+  ${list.length?'<div class="grid">'+list.map(pCard).join('')+'</div>':`<div class="empty card">${t('no_patients')}</div>`}`
+}
+function vTasks(){
+  const tt=todayTasks(),open=tt.filter(x=>!isDone(x)),done=tt.filter(isDone);
+  return `<div class="head"><div><h2>${t('tasks_left',open.length)}</h2><p>${t('tasks_sub')}</p></div><button class="pri" data-act="addTask">${t('new_task')}</button></div>
+  <section class="card">${open.length?open.map(taskRow).join(''):`<div class="empty">${t('all_done')}</div>`}</section>
+  ${done.length?`<h3 style="font-size:18px;margin:20px 0 8px">${t('completed')}</h3><section class="card">${done.map(taskRow).join('')}</section>`:''}`
+}
+function usersOf(d){const out=[];for(const p of act())for(const m of p.meds||[]){const f=findDrug(m.name);if(f&&f.n===d.n)out.push({p,m})}return out}
+function vGuide(){
+  const l=allDrugs().filter(d=>{const s=[d.n,d.a,d.c,d.s,d.w,d.dose].join(' ').toLowerCase();if(gq&&!s.includes(gq.toLowerCase()))return false;if(gf==='all')return true;if(gf==='mine')return usersOf(d).length>0;return (d.g||'other')===gf});
+  return `<div class="head"><div><h2>${t('meds_title')}</h2><p>${t('meds_sub')}</p></div><button class="pri" data-act="addDrug">${t('add_drug')}</button></div>
+  <input id="gq" type="search" placeholder="${t('search_d')}" value="${esc(gq)}" style="margin-bottom:10px">
+  <div class="checks" style="margin-bottom:14px">${['all','mine',...GROUPS].map(k=>`<button data-act="gf" data-v="${k}" class="${gf===k?'pri':''}" style="min-height:40px;border-radius:99px;font-size:14px">${t('g_'+k)}</button>`).join('')}</div>
+  ${l.length?`<div class="grid">${l.map(d=>{const u=usersOf(d);const nm=li()?(d.a||d.n):d.n,sub=li()?d.n:d.a;return `<article class="card"><div style="display:flex;justify-content:space-between;gap:8px"><h3 style="font-size:19px">${esc(nm)} <span class="mute" style="font-weight:400">${esc(sub||'')}</span></h3><button class="x" data-act="editDrug" data-n="${esc(d.base||'')}" data-id="${esc(d.id||'')}">${t('edit')}</button></div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="chip">${esc(d.c)}</span>${u.length?`<span class="chip g">${t('used_by',u.length)}</span>`:''}</div>
+  <p style="margin:10px 0 6px"><b>${t('side')}:</b> ${esc(d.s)}</p>
+  <p style="margin:0 0 6px"><b style="color:var(--ac)">${t('watch')}:</b> ${esc(d.w)}</p>
+  <p style="margin:0"><b>${t('appr_dose')}:</b> ${d.dose?esc(d.dose):`<span class="mute">${t('no_dose')}</span>`}</p>
+  ${u.length?`<div style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px">${u.map(({p,m})=>`<div class="mute"><b style="color:var(--ink)">${esc(p.name)}</b> · ${t('room')} ${esc(p.room)}: ${esc(m.dose)} ${esc(uLab(m.unit))} ${m.prn?t('prn'):t('per_day',(m.times||[]).length)}</div>`).join('')}</div>`:''}</article>`}).join('')}</div>`:`<div class="empty card">${t('no_match')}</div>`}`
+}
+function handText(){
+  const k=dkey(),Lr=[],c=li()?'، ':', ';
+  Lr.push(t('h_head')+' — '+hospName()+' — '+unitName()+' — '+fmtD(k)+' — '+t('h_nurse')+': '+(SET.title?SET.title+' ':'')+nurseName());
+  for(const p of act()){
+    Lr.push('','• '+p.name+' ('+t('room')+' '+p.room+') — '+(p.dx||'')+' — '+t('obs_'+p.obs));
+    if((p.risks||[]).length)Lr.push('  '+t('h_risk')+': '+p.risks.map(riskLab).join(c));
+    if(p.mood&&p.mood[k])Lr.push('  '+t('h_mood')+': '+t('mood'+p.mood[k]));
+    const miss=doses().filter(d=>d.p===p&&(d.st==='refused'||d.st==='held'||dState(d)==='late'));
+    if(miss.length)Lr.push('  '+t('h_follow')+': '+miss.map(d=>d.m.name+' '+fmtT(d.t)+' ('+(d.st?t('s_'+d.st):t('h_notgiven'))+')').join(c));
+    (p.notes||[]).filter(n=>dkey(new Date(n.t))===k).slice(-3).forEach(n=>Lr.push('  ['+tagLab(n.tag)+'] '+n.text));
+  }
+  const op=todayTasks().filter(x=>!isDone(x));
+  if(op.length){Lr.push('',t('h_open'));op.forEach(x=>Lr.push('- '+x.title+(x.time?' ('+fmtT(x.time)+')':'')))}
+  return Lr.join('\n')
+}
+function vHand(){return `<div class="head"><div><h2>${t('hand_title')}</h2><p>${t('hand_sub')}</p></div><button class="pri" data-act="copyH">${t('copy')}</button></div><textarea id="hand" style="min-height:60vh;line-height:1.8">${esc(handText())}</textarea>`}
+const disLab=o=>(o.type?t('dt_'+o.type):'')+(o.type&&o.note?' — ':'')+(o.note||'');
+function vArch(){
+  const all=S.patients.filter(p=>p.out),l=all.filter(p=>!q||(p.name+' '+p.room+' '+p.dx+' '+(p.mrn||'')).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>(b.out.t||0)-(a.out.t||0));
+  return `<div class="head"><div><h2>${t('arch_title')}</h2><p>${t('arch_sub',all.length)}</p></div></div>
+  <input id="q" type="search" placeholder="${t('search_a')}" value="${esc(q)}" style="margin-bottom:14px">
+  ${l.length?`<section class="card">${l.map(p=>`<div class="task"><span class="av" style="background:var(--mute)">${esc(initials(p.name))}</span><div class="tt"><b>${esc(p.name)}</b><div class="mute">${t('room')} ${esc(p.room)} · ${esc(p.dx||'—')} · ${t('disch_on')} ${esc(fmtD(p.out.date))}${disLab(p.out)?' · '+esc(disLab(p.out)):''}</div></div><button data-act="openP" data-id="${p.id}">${t('open_file')}</button></div>`).join('')}</section>`:`<div class="empty card">${t('arch_empty')}</div>`}`
+}
+function render(){chrome();header();$('#view').innerHTML={today:vToday,patients:vPatients,tasks:vTasks,guide:vGuide,handover:vHand,archive:vArch}[tab]();if(openPid&&dlg.open&&dlg.dataset.kind==='p')patientDlg(openPid)}
+
+/* ---------- dialogs ---------- */
+const dlg=$('#dlg');
+function show(kind,title,body){dlg.dataset.kind=kind;dlg.innerHTML=`<div class="dh"><h3>${title}</h3><button data-act="close">${t('close')}</button></div><div class="db">${body}</div>`;if(!dlg.open)dlg.showModal()}
+dlg.addEventListener('close',()=>{openPid=null});
+
+function patientForm(p){
+  p=p||{name:'',room:'',mrn:'',dx:'',obs:'routine',risks:[],allergy:''};
+  show('pf',p.id?t('edit_patient'):t('new_patient'),`<form id="pf"><div class="f2"><div><label for="f-n">${t('f_name')}</label><input id="f-n" name="name" required value="${esc(p.name)}"></div><div><label for="f-r">${t('f_room')}</label><input id="f-r" name="room" value="${esc(p.room)}"></div><div><label for="f-m">${t('f_mrn')}</label><input id="f-m" name="mrn" value="${esc(p.mrn)}"></div><div><label for="f-d">${t('f_dx')}</label><input id="f-d" name="dx" value="${esc(p.dx)}"></div><div><label for="f-o">${t('f_obs')}</label><select id="f-o" name="obs">${OBS.map(k=>`<option value="${k}" ${p.obs===k?'selected':''}>${t('obs_'+k)}</option>`).join('')}</select></div><div><label for="f-a">${t('f_allergy')}</label><input id="f-a" name="allergy" value="${esc(p.allergy)}" placeholder="${t('none')}"></div></div>
+  <label>${t('f_risks')}</label><div class="checks">${RISKS.map(r=>`<label><input type="checkbox" name="risk" value="${r}" ${(p.risks||[]).includes(r)?'checked':''}>${t('r_'+r)}</label>`).join('')}</div>
+  <div class="foot">${p.id?`<button type="button" data-act="delP" data-id="${p.id}" style="color:var(--bad)">${t('del_patient')}</button>`:'<span></span>'}<button class="pri">${t('save')}</button></div></form>`);
+  $('#pf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const o=p.id?P(p.id):{id:nid(),meds:[],notes:[],log:{},mood:{}};
+    Object.assign(o,{name:f.get('name').trim(),room:f.get('room').trim(),mrn:f.get('mrn').trim(),dx:f.get('dx').trim(),obs:f.get('obs'),allergy:f.get('allergy').trim(),risks:f.getAll('risk')});
+    if(!p.id)S.patients.push(o);putP(o);render();patientDlg(o.id)}
+}
+function patientDlg(id){
+  const p=P(id);if(!p)return dlg.close();openPid=id;const k=dkey(),m=(p.mood||{})[k]||0;
+  const tl=(p.notes||[]).slice().sort((a,b)=>b.t-a.t);const sb='min-height:34px;padding:0 12px;font-size:14px';
+  show('p',esc(p.name)+' · '+t('room')+' '+esc(p.room),`
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center"><span class="chip">${esc(p.dx||t('no_dx'))}</span>${obsChip(p.obs)}${(p.risks||[]).map(r=>`<span class="chip r">${esc(riskLab(r))}</span>`).join('')}${p.allergy?`<span class="chip y">${t('allergy')}: ${esc(p.allergy)}</span>`:''}${p.mrn?`<span class="chip">${t('file')} ${esc(p.mrn)}</span>`:''}<button data-act="editP" data-id="${p.id}" style="${sb}">${t('edit')}</button>${p.out?`<button data-act="restore" data-id="${p.id}" style="${sb}">${t('readmit')}</button>`:`<button data-act="dis" data-id="${p.id}" class="pri" style="${sb}">${t('discharge')}</button>`}</div>
+  ${p.out?`<div class="card" style="margin-top:12px;background:var(--soft)"><b>${t('disch_date',esc(fmtD(p.out.date)))}</b>${disLab(p.out)?`<div>${esc(disLab(p.out))}</div>`:''}</div>`:''}
+  ${p.out?'':`<div class="sec"><h4>${t('mood_today')}</h4><div class="mp">${[1,2,3,4,5].map(i=>`<button data-act="mood" data-id="${p.id}" data-v="${i}" class="${m===i?'on':''}" style="background:${MC[i]};color:#fff">${t('mood'+i)}</button>`).join('')}</div></div>`}
+  <div class="sec"><h4>${t('meds_h')} ${p.out?'':`<button class="pri" data-act="addMed" data-id="${p.id}" style="min-height:36px;font-size:14px">${t('add_med')}</button>`}</h4>
+  ${(p.meds||[]).length?p.meds.map(x=>{const dg=findDrug(x.name);const side=x.side||(dg?dg.s:'');return `<div class="med"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><b>${esc(x.name)} ${esc(x.dose)} ${esc(uLab(x.unit))}</b> <span class="mute">· ${esc(routeLab(x.route))}</span><div class="mute">${x.prn?t('prn_full'):t('times_day',(x.times||[]).length,(x.times||[]).map(fmtT).join(li()?'، ':', '))}</div></div><div style="display:flex;gap:4px"><button class="x" data-act="editMed" data-id="${p.id}" data-m="${x.id}">${t('edit')}</button><button class="x" data-act="delMed" data-id="${p.id}" data-m="${x.id}">${t('del')}</button></div></div>${side?`<div class="side"><b>${t('possible')}:</b> ${esc(side)}</div>`:''}${x.note?`<div class="side"><b>${t('note')}:</b> ${esc(x.note)}</div>`:''}</div>`}).join(''):`<p class="mute">${t('no_meds')}</p>`}</div>
+  <div class="sec"><h4>${t('nursing_notes')}</h4><form id="nf"><div style="display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:8px"><select name="tag" aria-label="${t('note_type')}">${TAGS.map(x=>`<option value="${x}">${t('tag_'+x)}</option>`).join('')}</select><input name="text" required placeholder="${t('note_ph')}" aria-label="${t('note')}"></div><button class="pri" style="margin-top:8px;width:100%">${t('add_note')}</button></form>
+  ${tl.length?tl.slice(0,40).map(n=>`<div class="note"><small>${fmtTs(n.t)} · ${esc(tagLab(n.tag))}</small><div>${esc(n.text)}</div></div>`).join(''):`<p class="mute">${t('no_notes')}</p>`}</div>`);
+  $('#nf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);(p.notes=p.notes||[]).push({t:Date.now(),tag:f.get('tag'),text:f.get('text').trim()});prune(p);putP(p);render()}
+}
+function medForm(pid,mid){
+  const p=P(pid),x=(p.meds||[]).find(m=>m.id===mid)||{name:'',dose:'',unit:'mg',route:'po',times:['08:00'],prn:false,side:'',note:''};
+  const tRow=v=>`<input type="time" name="time" value="${esc(v)}" aria-label="${t('dose_time')}">`;
+  show('mf',mid?t('edit_med'):t('new_med_for',esc(p.name)),`<form id="mf"><label for="m-n">${t('m_name')}</label><input id="m-n" name="name" list="dl" required value="${esc(x.name)}" placeholder="Olanzapine"><datalist id="dl">${allDrugs().map(d=>`<option value="${esc(d.n)}">${esc(d.a||'')}</option>`).join('')}</datalist>
+  <div class="f2"><div><label for="m-d">${t('m_dose')}</label><input id="m-d" name="dose" inputmode="decimal" required value="${esc(x.dose)}"></div><div><label for="m-u">${t('m_unit')}</label><select id="m-u" name="unit">${UNITS.map(u=>`<option value="${u}" ${x.unit===u?'selected':''}>${uLab(u)}</option>`).join('')}</select></div><div><label for="m-r">${t('m_route')}</label><select id="m-r" name="route">${ROUTES.map(u=>`<option value="${u}" ${x.route===u?'selected':''}>${t('rt_'+u)}</option>`).join('')}</select></div><div><label style="margin-top:38px;display:flex;gap:8px;align-items:center"><input type="checkbox" name="prn" ${x.prn?'checked':''} style="width:20px;height:20px;min-height:0">${t('m_prn')}</label></div></div>
+  <label>${t('m_times')}</label><div id="times" class="f2">${(x.times&&x.times.length?x.times:['08:00']).map(tRow).join('')}</div><button type="button" data-act="addTime" style="margin-top:8px">${t('add_time')}</button>
+  <label for="m-s">${t('side')}</label><textarea id="m-s" name="side" placeholder="${t('m_side_ph')}">${esc(x.side||(findDrug(x.name)||{}).s||'')}</textarea>
+  <label for="m-o">${t('m_note')}</label><input id="m-o" name="note" value="${esc(x.note)}" placeholder="${t('m_note_ph')}">
+  <div class="foot"><button type="button" data-act="openP" data-id="${p.id}">${t('back')}</button><button class="pri">${t('save_med')}</button></div></form>`);
+  $('#m-n').addEventListener('change',e=>{const d=findDrug(e.target.value),s=$('#m-s');if(d&&!s.value.trim())s.value=d.s});
+  $('#mf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const o={id:x.id||nid(),name:f.get('name').trim(),dose:f.get('dose').trim(),unit:f.get('unit'),route:f.get('route'),prn:!!f.get('prn'),times:f.get('prn')?[]:[...new Set(f.getAll('time').filter(Boolean))].sort(),side:f.get('side').trim(),note:f.get('note').trim()};
+    p.meds=p.meds||[];const i=p.meds.findIndex(m=>m.id===o.id);i<0?p.meds.push(o):p.meds[i]=o;putP(p);render();patientDlg(p.id)}
+}
+function taskForm(){
+  show('tf',t('new_task'),`<form id="tf"><label for="t-t">${t('t_task')}</label><input id="t-t" name="title" required placeholder="${t('t_ph')}"><div class="f2"><div><label for="t-h">${t('t_time')}</label><input id="t-h" type="time" name="time"></div><div><label for="t-p">${t('t_patient')}</label><select id="t-p" name="pid"><option value="">—</option>${act().map(p=>`<option value="${p.id}">${esc(p.name)} · ${esc(p.room)}</option>`).join('')}</select></div></div>
+  <div class="checks" style="margin-top:12px"><label><input type="checkbox" name="pri">${t('urgent')}</label><label><input type="checkbox" name="daily">${t('t_daily')}</label></div><div class="foot"><span></span><button class="pri">${t('add')}</button></div></form>`);
+  $('#tf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const x={id:nid(),title:f.get('title').trim(),time:f.get('time')||'',pid:f.get('pid')||null,pri:f.get('pri')?'high':'normal',daily:!!f.get('daily'),date:dkey(),doneOn:{}};S.tasks.push(x);putT(x);dlg.close();render()}
+}
+function drugForm(id,baseN){
+  let x=(S.drugs||[]).find(y=>y.id===id);
+  if(!x){const d=allDrugs().find(y=>y.base&&y.base===baseN);x=d?{...d,id:null}:{n:'',a:'',g:'other',c:'',s:'',w:'',dose:''}}
+  show('df',x.n?t('d_edit',esc(li()?(x.a||x.n):x.n)):t('d_new'),`<form id="df"><div class="f2"><div><label for="d-n">${t('d_n')}</label><input id="d-n" name="n" required value="${esc(x.n)}"></div><div><label for="d-a">${t('d_a')}</label><input id="d-a" name="a" value="${esc(x.a)}"></div><div><label for="d-c">${t('d_c')}</label><input id="d-c" name="c" value="${esc(x.c)}"></div><div><label for="d-g">${t('d_g')}</label><select id="d-g" name="g">${GROUPS.map(k=>`<option value="${k}" ${x.g===k?'selected':''}>${t('g_'+k)}</option>`).join('')}</select></div></div>
+  <label for="d-dose">${t('appr_dose')}</label><textarea id="d-dose" name="dose" placeholder="${t('d_dose_ph')}">${esc(x.dose)}</textarea>
+  <label for="d-s">${t('side')}</label><textarea id="d-s" name="s">${esc(x.s)}</textarea>
+  <label for="d-w">${t('d_w')}</label><input id="d-w" name="w" value="${esc(x.w)}">
+  <div class="foot">${x.id&&!x.base?`<button type="button" data-act="delDrug" data-id="${x.id}" style="color:var(--bad)">${t('del')}</button>`:x.id?`<button type="button" data-act="delDrug" data-id="${x.id}">${t('restore_orig')}</button>`:'<span></span>'}<button class="pri">${t('save')}</button></div></form>`);
+  $('#df').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const o={id:x.id||nid(),base:x.base||null,n:f.get('n').trim(),a:f.get('a').trim(),g:f.get('g'),c:f.get('c').trim(),dose:f.get('dose').trim(),s:f.get('s').trim(),w:f.get('w').trim()};
+    S.drugs=S.drugs||[];const i=S.drugs.findIndex(y=>y.id===o.id);i<0?S.drugs.push(o):S.drugs[i]=o;putD(o);dlg.close();render()}
+}
+function disForm(id){
+  const p=P(id);
+  show('dis',t('dis_title',esc(p.name)),`<form id="disf"><p class="mute">${t('dis_info')}</p><div class="f2"><div><label for="o-d">${t('dis_date')}</label><input id="o-d" type="date" name="date" required value="${dkey()}"></div><div><label for="o-t">${t('dis_type')}</label><select id="o-t" name="type">${DTYPES.map(k=>`<option value="${k}">${t('dt_'+k)}</option>`).join('')}</select></div></div><label for="o-n">${t('dis_note')}</label><textarea id="o-n" name="note" placeholder="${t('dis_ph')}"></textarea><div class="foot"><button type="button" data-act="openP" data-id="${p.id}">${t('back')}</button><button class="pri">${t('dis_ok')}</button></div></form>`);
+  $('#disf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);p.out={date:f.get('date'),t:Date.now(),type:f.get('type'),note:f.get('note').trim()};(p.notes=p.notes||[]).push({t:Date.now(),tag:'discharge',text:disLab(p.out)});putP(p);dlg.close();render()}
+}
+function settings(){
+  show('s',t('settings'),`<label>${t('pick_theme')}</label><div class="pals">${PALS.map(([k,c])=>`<button data-act="pal" data-v="${k}" class="${SET.pal===k?'on':''}"><i style="background:${c}"></i>${t('pal_'+k)}</button>`).join('')}</div>
+  <form id="sf"><div class="f2"><div><label for="s-t">${t('s_title')}</label><input id="s-t" name="title" value="${esc(SET.title)}"></div><div><label for="s-n">${t('s_name')}</label><input id="s-n" name="name" value="${esc(nurseName())}"></div></div><div class="f2"><div><label for="s-h">${t('s_hosp')}</label><input id="s-h" name="hosp" value="${esc(hospName())}"></div><div><label for="s-u">${t('s_unit')}</label><input id="s-u" name="unit" value="${esc(unitName())}"></div></div>
+  <label for="s-p">${t('s_photo')}</label><input id="s-p" type="file" accept="image/*">
+  <div class="foot"><button type="button" data-act="wipe" style="color:var(--bad)">${t('wipe')}</button><div style="display:flex;gap:8px"><button type="button" data-act="signout">${t('signout')}</button><button class="pri">${t('save')}</button></div></div></form>
+  <p class="mute" style="margin-top:16px">${t('privacy')}</p>`);
+  $('#s-p').onchange=e=>{const fl=e.target.files[0];if(!fl)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),z=Math.min(img.width,img.height);c.width=c.height=240;c.getContext('2d').drawImage(img,(img.width-z)/2,(img.height-z)/2,z,z,0,0,240,240);SET.photo=c.toDataURL('image/jpeg',.82);saveSet();chrome();URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(fl)};
+  $('#sf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);SET.title=f.get('title').trim();SET.name[SET.lang]=f.get('name').trim();SET.unit[SET.lang]=f.get('unit').trim();SET.hosp[SET.lang]=f.get('hosp').trim();saveSet();dlg.close();render()}
+}
+
+/* ---------- events ---------- */
+let wipeArm=0;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act],[data-tab]');if(!b)return;
+  if(b.dataset.tab){if(tab!==b.dataset.tab)q='';tab=b.dataset.tab;try{history.replaceState(null,'','#'+tab)}catch(_){}render();return}
+  const a=b.dataset.act,id=b.dataset.id;
+  if(a==='close')dlg.close();
+  else if(a==='lang'){SET.lang=li()?'en':'ar';saveSet();if(S.demo)Object.assign(S,demoData());const o=dlg.open?dlg.dataset.kind:'';render();if(o==='s')settings()}
+  else if(a==='dose'){const p=P(b.dataset.p),key=dkey()+'|'+b.dataset.m+'|'+b.dataset.t;p.log=p.log||{};p.log[key]===b.dataset.v?delete p.log[key]:p.log[key]=b.dataset.v;prune(p);putP(p);render()}
+  else if(a==='addTask')taskForm();
+  else if(a==='addP')patientForm();
+  else if(a==='openP')patientDlg(id);
+  else if(a==='editP')patientForm(P(id));
+  else if(a==='delP'){if(b.dataset.arm){S.patients=S.patients.filter(p=>p.id!==id);local();queue('patients/'+id,null);dlg.close();render()}else{b.dataset.arm=1;b.textContent=t('confirm_again')}}
+  else if(a==='dis')disForm(id);
+  else if(a==='restore'){const p=P(id);delete p.out;(p.notes=p.notes||[]).push({t:Date.now(),tag:'general',text:t('readmitted')});putP(p);render();patientDlg(id)}
+  else if(a==='mood'){const p=P(id);p.mood=p.mood||{};p.mood[dkey()]=+b.dataset.v;putP(p);render()}
+  else if(a==='addMed')medForm(id);
+  else if(a==='editMed')medForm(id,b.dataset.m);
+  else if(a==='delMed'){if(b.dataset.arm){const p=P(id);p.meds=p.meds.filter(m=>m.id!==b.dataset.m);putP(p);render()}else{b.dataset.arm=1;b.textContent=t('confirm_again')}}
+  else if(a==='addTime')$('#times').insertAdjacentHTML('beforeend',`<input type="time" name="time" aria-label="${t('dose_time')}">`);
+  else if(a==='tdel'){S.tasks=S.tasks.filter(x=>x.id!==id);local();queue('lists/tasks/'+id,null);render()}
+  else if(a==='gf'){gf=b.dataset.v;render()}
+  else if(a==='addDrug')drugForm();
+  else if(a==='editDrug')drugForm(b.dataset.id,b.dataset.n);
+  else if(a==='delDrug'){S.drugs=S.drugs.filter(y=>y.id!==id);local();queue('lists/drugs/'+id,null);dlg.close();render()}
+  else if(a==='pal'){SET.pal=b.dataset.v;saveSet();chrome();document.querySelectorAll('.pals button').forEach(x=>x.classList.toggle('on',x===b))}
+  else if(a==='copyH'){navigator.clipboard.writeText($('#hand').value).then(()=>{b.textContent=t('copied')},()=>{$('#hand').select();b.textContent=t('copy_fail')})}
+  else if(a==='signout'){dlg.close();$('#gate').hidden=false;$('#enter').focus()}
+  else if(a==='wipe'){if(Date.now()-wipeArm<4000){S.patients.forEach(p=>queue('patients/'+p.id,null));S.tasks.forEach(x=>queue('lists/tasks/'+x.id,null));(S.drugs||[]).forEach(x=>queue('lists/drugs/'+x.id,null));S.patients=[];S.tasks=[];S.drugs=[];local();dlg.close();render()}else{wipeArm=Date.now();b.textContent=t('wipe_c')}}
+});
+document.addEventListener('change',e=>{const x=e.target;if(x.dataset.act==='tdone'){const k=S.tasks.find(y=>y.id===x.dataset.id);k.doneOn=k.doneOn||{};x.checked?k.doneOn[dkey()]=true:delete k.doneOn[dkey()];putT(k);render()}});
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='q'||id==='gq'){if(id==='q')q=e.target.value.trim();else gq=e.target.value.trim();const pos=e.target.selectionStart;render();const n=$('#'+id);n.focus();n.setSelectionRange(pos,pos)}});
+$('#enter').onclick=()=>{$('#gate').hidden=true;window.scrollTo(0,0)};
+$('#setBtn').onclick=settings;
+$('#fresh').onclick=()=>{S={patients:[],tasks:[],drugs:[],demo:false,started:true};local();render();patientForm()};
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h)&&h!==tab){tab=h;render()}});
+setInterval(()=>{if(!$('#gate').hidden)return;if(tab==='today'&&!dlg.open)render();else header()},60000);
+render();cloud();
+}
+</script>
+</body>
+</html>
