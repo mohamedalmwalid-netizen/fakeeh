@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5b43d6">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="Fakeeh">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Psychiatric nurse assistant</title>
-
+<meta name="claude:search" content="Bilingual English/Arabic app for a psychiatric ward nurse: account sign-in screen with her photo, patient files, daily medication administration record with given/refused/held, side effects, nursing notes, tasks, discharge to a patient archive, a medication guide by type with side effects and doses, and a shift handover report. Calm colour themes, modern design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -25,7 +29,15 @@ button.pri{background:var(--ac);color:#fff}
 <body>
 
 <style>
-#gate{position:fixed;inset:0;z-index:50;background:var(--ac);color:#fff;display:grid;place-items:center;padding:24px;overflow:auto}
+#gate{position:fixed;inset:0;z-index:50;color:#fff;display:grid;place-items:center;padding:24px;overflow:auto;isolation:isolate;
+background:radial-gradient(120% 80% at 10% 0%,color-mix(in srgb,var(--hi) 70%,transparent),transparent 55%),radial-gradient(90% 70% at 100% 100%,color-mix(in srgb,#fff 30%,transparent),transparent 60%),linear-gradient(160deg,color-mix(in srgb,var(--ac) 75%,#000),var(--ac) 55%,color-mix(in srgb,var(--ac) 60%,var(--hi)))}
+#gate .gbg{position:fixed;inset:-15%;width:130%;height:130%;object-fit:cover;filter:blur(48px) saturate(1.3);opacity:.35;mix-blend-mode:soft-light;z-index:-2}
+#gate .orb{position:fixed;border-radius:50%;filter:blur(30px);z-index:-1;animation:fl 14s ease-in-out infinite alternate}
+#gate .o1{width:280px;height:280px;background:color-mix(in srgb,var(--hi) 60%,transparent);top:-60px;inset-inline-end:-60px}
+#gate .o2{width:220px;height:220px;background:rgba(255,255,255,.22);bottom:-40px;inset-inline-start:-50px;animation-delay:-6s}
+#gate .rings{position:fixed;inset:0;z-index:-1;opacity:.14;background:repeating-radial-gradient(circle at 50% 38%,transparent 0 46px,#fff 46px 47px)}
+@keyframes fl{to{transform:translate(-40px,50px) scale(1.15)}}
+#gate .in{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:32px;padding:26px 20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.25)}
 #gate[hidden]{display:none}
 #gate .in{width:min(420px,100%);text-align:center}
 #gate .logo{font:600 15px "Readex Pro";opacity:.85;margin-top:2px}
@@ -42,6 +54,7 @@ button.pri{background:var(--ac);color:#fff}
 .lang{background:rgba(255,255,255,.18);color:#fff;margin-top:18px}
 </style>
 <div id="gate">
+  <img class="gbg pic" src="photo.jpg" alt="" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="rings"></i>
   <div class="in">
     <div class="hospline hosp">Fakeeh Hospital</div>
     <img class="hero pic" src="photo.jpg" alt="">
@@ -403,7 +416,7 @@ function chrome(){
   document.querySelectorAll('.who').forEach(e=>e.textContent=who);
   document.querySelectorAll('.unit').forEach(e=>e.textContent=unitName());
   document.querySelectorAll('.hosp').forEach(e=>e.textContent=hospName());
-  document.querySelectorAll('.pic').forEach(e=>{e.src=SET.photo||'photo.jpg';e.alt=who});
+  document.querySelectorAll('.pic').forEach(e=>{e.src=SET.photo||'photo.jpg';if(!e.classList.contains('gbg'))e.alt=who});
   $('#sync').textContent=t(syncK);
 }
 function header(){
